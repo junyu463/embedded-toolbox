@@ -61,11 +61,11 @@
 
 **方式一：安装包**（推荐）
 
-从 [Releases](../../releases) 下载 `嵌入式工程师工具箱_x.y.z_x64-setup.exe`，双击安装即可。约 9 MB 磁盘占用；若系统缺少 WebView2 运行时，安装器会提示在线补装。
+从 [Releases](../../releases) 下载 `embedded-toolbox_x.y.z_x64-setup.exe`，双击安装即可。约 9 MB 磁盘占用；若系统缺少 WebView2 运行时，安装器会提示在线补装。
 
 **方式二：绿色版**
 
-下载 `embedded-toolbox.exe` 单独运行，不写注册表，拷走即用。
+下载同页面的 `embedded-toolbox.exe` 单独运行，不写注册表，拷走即用。
 
 > 程序为未签名构建，首次运行时 SmartScreen 可能提示，选择「更多信息 → 仍要运行」即可。
 
