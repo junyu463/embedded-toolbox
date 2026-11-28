@@ -1,0 +1,30 @@
+{
+  "id": "mqtt-client",
+  "name": "MQTT 调试",
+  "version": "0.1.0",
+  "category": "serial",
+  "type": "script",
+  "entry": "scripts/mqtt_pub.py",
+  "runtime": "python",
+  "icon": "link",
+  "description": "向 Broker 发布一条消息并订阅回显，依赖 paho-mqtt。",
+  "detail": "用 paho-mqtt 连接 Broker，发布一条消息到指定主题，并订阅同一主题等待回显，用于快速确认 Broker、账号与主题权限是否正确。\n\n依赖：pip install paho-mqtt。未安装时脚本只打印安装提示。\n\n参数里可填 Broker 地址、端口、主题、消息内容与是否需要用户名密码；带密码时走 MQTT 3.1.1 明文，正式环境请自行改用 TLS 客户端。",
+  "tags": ["mqtt", "broker", "iot", "发布", "订阅"],
+  "permissions": ["network", "process"],
+  "args": [
+    "--host", "${host}",
+    "--port", "${port}",
+    "--topic", "${topic}",
+    "--message", "${message}",
+    "--username", "${username}",
+    "--password", "${password}"
+  ],
+  "params": [
+    { "key": "host", "label": "Broker", "value": "broker.emqx.io" },
+    { "key": "port", "label": "端口", "value": "1883" },
+    { "key": "topic", "label": "主题", "value": "etb/test" },
+    { "key": "message", "label": "消息", "value": "hello from etb" },
+    { "key": "username", "label": "用户名", "value": "" },
+    { "key": "password", "label": "密码", "value": "" }
+  ]
+}

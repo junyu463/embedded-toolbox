@@ -1,0 +1,21 @@
+{
+  "id": "can-bus",
+  "name": "CAN 报文收发",
+  "version": "0.1.0",
+  "category": "serial",
+  "type": "script",
+  "entry": "scripts/can.py",
+  "runtime": "python",
+  "icon": "link",
+  "description": "基于 python-can 收发 CAN 帧，依赖 python-can 与 CANable 等适配器。",
+  "detail": "调用 python-can 连接 CAN 适配器（CANable / PEAK / SocketCAN 等），按设置发送一帧并打印收到的报文。\n\n依赖：pip install python-can；Windows 上 CANable 需装 slcan 驱动。未安装依赖时脚本会打印安装提示而不会崩溃。\n\n参数里的通道名取决于驱动：slcan 为 COM5，PEAK 为 PCAN_USBBUS1，Linux 为 can0。",
+  "tags": ["can", "canable", "python-can", "报文"],
+  "permissions": ["usb", "process"],
+  "args": ["--channel", "${channel}", "--bitrate", "${bitrate}", "--id", "${frame_id}", "--data", "${data}"],
+  "params": [
+    { "key": "channel", "label": "通道", "value": "COM5" },
+    { "key": "bitrate", "label": "位速率", "value": "500000" },
+    { "key": "frame_id", "label": "帧 ID (HEX)", "value": "0x123" },
+    { "key": "data", "label": "数据 (HEX)", "value": "11 22 33 44 55 66 77 88" }
+  ]
+}

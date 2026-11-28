@@ -1,0 +1,26 @@
+# ---------- 依赖与构建产物 ----------
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+src-tauri/target/
+src-tauri/gen/
+
+# ---------- IDE / 分享 / 截图等中间产物 ----------
+.screenshots/
+.trae-html-share-packages/
+*.log
+
+# ---------- Python 脚本缓存 ----------
+__pycache__/
+*.pyc
+
+# ---------- 本地隐私数据（不要提交） ----------
+# 环境变量与密钥
+.env
+.env.*
+# 手册检索生成的索引，正文可能来自内部资料
+tools/**/manual-index.json
+*.local
+.DS_Store

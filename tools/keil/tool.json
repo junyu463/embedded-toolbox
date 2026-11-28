@@ -1,0 +1,20 @@
+{
+  "id": "keil",
+  "name": "Keil µVision",
+  "version": "5.38",
+  "category": "flash",
+  "type": "external",
+  "entry": "%ProgramFiles(x86)%/Keil_v5/UV4/UV4.exe",
+  "icon": "burn",
+  "description": "挂载本机 Keil MDK，启动时带上当前工程文件。示例工具，用于验证外部程序链路。",
+  "tags": ["keil", "mdk", "ide"],
+  "permissions": ["process"],
+  "args": ["${workspace}"],
+  "detect": [
+    "registry:HKLM\\SOFTWARE\\WOW6432Node\\Keil\\Products\\MDK",
+    "glob:C:/Keil_v5/UV4/UV4.exe"
+  ],
+  "params": [
+    { "key": "workspace", "label": "工程文件", "value": "", "placeholder": "D:/proj/demo.uvprojx" }
+  ]
+}

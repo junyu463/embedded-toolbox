@@ -1,0 +1,12 @@
+{
+  "id": "datasheet",
+  "name": "数据手册速查",
+  "version": "1.0.0",
+  "category": "doc",
+  "type": "web",
+  "entry": "https://www.st.com/resource/en/datasheet/stm32f407vg.pdf",
+  "icon": "book",
+  "description": "按型号打开厂商数据手册。示例在线工具，用于验证 web 型工具链路。",
+  "tags": ["手册", "pdf", "在线"],
+  "permissions": ["network"]
+}

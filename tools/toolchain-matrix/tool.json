@@ -1,0 +1,14 @@
+{
+  "id": "toolchain-matrix",
+  "name": "工具链版本矩阵",
+  "version": "0.1.0",
+  "category": "sys",
+  "type": "script",
+  "entry": "scripts/versions.py",
+  "runtime": "python",
+  "icon": "grid",
+  "description": "汇总本机编译器、调试器、构建工具的版本与路径。",
+  "detail": "一次性列出当前机器上的 Arm GNU 工具链、OpenOCD、pyOCD、J-Link、Keil、STM32CubeProgrammer、esptool、avrdude、CMake、Ninja、make、Git、Python、Node.js 的版本与可执行文件路径。\n\n输出为对齐的表格，缺失项标 [缺失]，方便贴给同事确认环境差异，或存档做版本对照。\n\n检测方式：PATH 里能 where 到的直接跑版本参数；GUI 工具（Keil / CubeMX / J-Link）按常见安装目录判断存在，不启动窗口。需要本机装有 Python 3。",
+  "tags": ["环境", "工具链", "版本", "gcc", "openocd", "jlink", "keil"],
+  "permissions": ["process"]
+}

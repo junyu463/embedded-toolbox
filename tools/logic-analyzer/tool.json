@@ -1,0 +1,17 @@
+{
+  "id": "logic-analyzer",
+  "name": "逻辑分析仪",
+  "version": "0.1.0",
+  "category": "serial",
+  "type": "external",
+  "entry": "%ProgramFiles%/sigrok/PulseView/pulseview.exe",
+  "icon": "wave",
+  "description": "拉起 PulseView（sigrok），用兼容硬件抓 I2C / SPI / UART 时序。",
+  "detail": "启动本机安装的 PulseView（sigrok 前端），配合 Saleae 兼容逻辑分析仪抓取时序并解码 I2C、SPI、UART、CAN 等协议。\n\n需自行安装 PulseView；未安装时启动会提示路径不存在。若安装在别的目录，改一下 tools/logic-analyzer/tool.json 里的 entry 即可。\n\n比示波器更适合排查通信时序，尤其是从机无响应时确认到底有没有波形。",
+  "tags": ["逻辑分析仪", "pulseview", "sigrok", "i2c", "spi"],
+  "permissions": ["process", "usb"],
+  "detect": [
+    "glob:C:/Program Files/sigrok/PulseView/pulseview.exe",
+    "glob:C:/Program Files (x86)/sigrok/PulseView/pulseview.exe"
+  ]
+}

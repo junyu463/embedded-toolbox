@@ -1,0 +1,28 @@
+{
+  "id": "pyocd-flash",
+  "name": "pyOCD 烧录",
+  "version": "0.1.0",
+  "category": "flash",
+  "type": "script",
+  "entry": "scripts/flash.py",
+  "runtime": "python",
+  "icon": "chip",
+  "description": "用 pyOCD 驱动 DAP-Link / CMSIS-DAP 探针擦除、烧写与复位。",
+  "detail": "pyOCD 是纯 Python 的 CMSIS-DAP 客户端，能驱动 DAP-Link、ST-Link、J-Link 等常见探针，适合没有厂商上位机的板子。\n\n动作列表逗号分隔：erase（--chip 全片擦除）、write（flash 写入，bin 可给基地址）、reset（复位运行）。\n\n目标芯片名用 pyOCD 的 target 名，例如 stm32f407vg、nrf52840、lpc1768；不确定时先在命令行跑 pyocd list --targets 查。\n\n需要 pip install pyocd；未安装时脚本只打印安装命令，不会静默失败。",
+  "tags": ["pyocd", "dap-link", "cmsis-dap", "烧录"],
+  "permissions": ["process", "usb"],
+  "args": [
+    "--file", "${firmware}",
+    "--target", "${target}",
+    "--addr", "${addr}",
+    "--probe", "${probe}",
+    "--actions", "${actions}"
+  ],
+  "params": [
+    { "key": "firmware", "label": "固件文件", "value": "", "placeholder": "D:\\build\\app.bin" },
+    { "key": "target", "label": "目标芯片", "value": "stm32f407vg", "placeholder": "pyocd target 名" },
+    { "key": "addr", "label": "基地址", "value": "", "placeholder": "bin 才需要" },
+    { "key": "probe", "label": "探针 UID", "value": "", "placeholder": "多探针时填写" },
+    { "key": "actions", "label": "动作", "value": "erase,write,reset", "placeholder": "erase,write,reset" }
+  ]
+}

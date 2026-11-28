@@ -1,0 +1,31 @@
+{
+  "id": "jlink-flash",
+  "name": "J-Link 烧录",
+  "version": "0.1.0",
+  "category": "flash",
+  "type": "script",
+  "entry": "scripts/flash.py",
+  "runtime": "python",
+  "icon": "usb",
+  "description": "生成 J-Link Commander 脚本，按器件、速度、动作一键烧录。",
+  "detail": "把交互式的 J-Link Commander 命令固化成脚本执行：device / si SWD / speed / connect，再按动作列表擦除、写入、校验、复位运行。\n\n动作列表逗号分隔：erase（chip erase）、write（loadfile）、verify（verifybin / verifyfile）、reset（r 后 g 运行）。bin 文件需给地址，hex 自带地址。\n\n多个调试器同时插着时，在「序列号」里填 SEGGER 序列号即可选中目标。生成的 .jlink 脚本会打印在输出里，方便复制到 CI 复用。\n\n脚本会在 SEGGER 安装目录里自动找最新的 JLink.exe；未安装时只提示下载地址。",
+  "tags": ["jlink", "segger", "swd", "烧录"],
+  "permissions": ["process", "usb"],
+  "args": [
+    "--file", "${firmware}",
+    "--addr", "${addr}",
+    "--chip", "${chip}",
+    "--speed", "${speed}",
+    "--probe", "${probe}",
+    "--actions", "${actions}"
+  ],
+  "params": [
+    { "key": "firmware", "label": "固件文件", "value": "", "placeholder": "D:\\build\\app.hex" },
+    { "key": "addr", "label": "烧录地址", "value": "0x08000000", "placeholder": "HEX 可留空" },
+    { "key": "chip", "label": "器件名", "value": "STM32F407VG", "placeholder": "J-Link 器件名" },
+    { "key": "speed", "label": "时钟 kHz", "value": "4000", "placeholder": "4000" },
+    { "key": "probe", "label": "序列号", "value": "", "placeholder": "多调试器时填写" },
+    { "key": "actions", "label": "动作", "value": "erase,write,verify,reset", "placeholder": "erase,write,verify,reset" }
+  ],
+  "detect": ["glob:%ProgramFiles%/SEGGER/JLink/JLink.exe"]
+}

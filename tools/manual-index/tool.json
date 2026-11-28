@@ -1,0 +1,26 @@
+{
+  "id": "manual-index",
+  "name": "手册本地检索",
+  "version": "0.1.0",
+  "category": "doc",
+  "type": "script",
+  "entry": "scripts/index_pdfs.py",
+  "runtime": "python",
+  "icon": "book",
+  "description": "批量提取 PDF 手册正文建索引，按关键字检索并给出上下文。",
+  "detail": "对指定目录（含子目录）里的 PDF 批量抽取正文，生成一个 JSON 索引；之后用关键字检索，直接列出命中文件、命中次数和上下文片段。\n\n两种模式：build 建索引（首次慢，需要遍历解析 PDF），search 检索（秒级）。索引默认写到目录下的 manual-index.json，可改路径复用。\n\n依赖 pdfminer.six（pip install pdfminer.six）。未安装时脚本会给出提示而不是报错堆栈。扫描件 / 纯图片 PDF 抽不出文字，需要先 OCR。\n\n单文件正文超过 20 万字符会截断，避免索引无限膨胀。",
+  "tags": ["pdf", "手册", "检索", "索引", "datasheet", "关键字"],
+  "permissions": ["filesystem", "process"],
+  "args": [
+    "--mode", "${mode}",
+    "--dir", "${dir}",
+    "--keyword", "${keyword}",
+    "--index", "${index}"
+  ],
+  "params": [
+    { "key": "mode", "label": "模式", "value": "build", "placeholder": "build / search" },
+    { "key": "dir", "label": "PDF 目录", "value": "", "placeholder": "D:\\datasheets" },
+    { "key": "keyword", "label": "关键字", "value": "", "placeholder": "search 模式必填，如 时钟树" },
+    { "key": "index", "label": "索引文件", "value": "", "placeholder": "留空写到 <目录>/manual-index.json" }
+  ]
+}

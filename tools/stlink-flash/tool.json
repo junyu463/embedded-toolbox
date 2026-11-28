@@ -1,0 +1,29 @@
+{
+  "id": "stlink-flash",
+  "name": "ST-Link 烧录",
+  "version": "0.2.0",
+  "category": "flash",
+  "type": "script",
+  "entry": "scripts/flash.py",
+  "runtime": "python",
+  "icon": "usb",
+  "description": "封装 STM32CubeProgrammer CLI，按动作列表擦除、写入、校验、复位。",
+  "detail": "用 STM32CubeProgrammer 的命令行版烧 STM32，脚本负责找 CLI、按动作顺序拼参数，并把原始输出逐行回显。\n\n动作列表用英文逗号分隔，可任意组合：erase（全片擦除）、write（写入 bin / hex / elf）、verify（读回校验）、reset（硬件复位后运行）。参数在抽屉里改，改成 write,verify 就是只更新不擦除。\n\nbin 文件必须给烧录地址，hex / elf 自带地址可留空；接了多个 ST-LINK 时在「调试器」里填序列号。\n\n脚本不打包 CLI，需要本机已安装 STM32CubeProgrammer；未安装时只打印下载地址，不会假装成功。",
+  "tags": ["stlink", "swd", "烧录", "stm32", "cube programmer"],
+  "permissions": ["process", "usb"],
+  "args": [
+    "--file", "${firmware}",
+    "--addr", "${addr}",
+    "--probe", "${probe}",
+    "--actions", "${actions}"
+  ],
+  "params": [
+    { "key": "firmware", "label": "固件文件", "value": "", "placeholder": "D:\\build\\app.bin" },
+    { "key": "addr", "label": "烧录地址", "value": "0x08000000", "placeholder": "HEX / ELF 可留空" },
+    { "key": "probe", "label": "调试器", "value": "ST-LINK", "placeholder": "多调试器时填序列号" },
+    { "key": "actions", "label": "动作", "value": "erase,write,verify,reset", "placeholder": "erase,write,verify,reset" }
+  ],
+  "detect": [
+    "glob:%ProgramFiles%/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe"
+  ]
+}

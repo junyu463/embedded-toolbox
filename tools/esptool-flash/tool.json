@@ -1,0 +1,30 @@
+{
+  "id": "esptool-flash",
+  "name": "esptool 烧写",
+  "version": "0.1.0",
+  "category": "flash",
+  "type": "script",
+  "entry": "scripts/flash.py",
+  "runtime": "python",
+  "icon": "chip",
+  "description": "ESP32 / ESP8266 写 flash、擦除与读 MAC，参数在抽屉里改。",
+  "detail": "封装乐鑫官方 esptool，四个动作：write（按偏移写固件）、erase（整片擦除）、mac（读 MAC 地址）、id（读 flash 型号与容量）。\n\n写固件时偏移要按工程的分区表来：ESP32 常见 0x1000 放 bootloader、0x8000 放分区表、0x10000 放应用；单 bin 的 Arduino 工程一般整片从 0x0 写。\n\n波特率默认 460800，线长或板子质量差时降到 115200 更稳。芯片可选 esp32、esp8266、esp32s3、esp32c3 等。\n\n需要本机有 esptool（ESP-IDF 自带，或 pip install esptool）；未安装时脚本只提示安装命令。",
+  "tags": ["esp32", "esp8266", "esptool", "烧写", "flash"],
+  "permissions": ["process", "usb"],
+  "args": [
+    "--port", "${port}",
+    "--chip", "${chip}",
+    "--baud", "${baud}",
+    "--file", "${firmware}",
+    "--addr", "${addr}",
+    "--action", "${action}"
+  ],
+  "params": [
+    { "key": "port", "label": "串口", "value": "COM3", "placeholder": "COM3" },
+    { "key": "chip", "label": "芯片", "value": "esp32", "placeholder": "esp32 / esp8266 / esp32s3" },
+    { "key": "baud", "label": "波特率", "value": "460800", "placeholder": "460800" },
+    { "key": "firmware", "label": "固件文件", "value": "", "placeholder": "D:\\build\\app.bin" },
+    { "key": "addr", "label": "写入偏移", "value": "0x10000", "placeholder": "0x10000" },
+    { "key": "action", "label": "动作", "value": "write", "placeholder": "write / erase / mac / id" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ble-scan",
+  "name": "BLE 扫描",
+  "version": "0.1.0",
+  "category": "serial",
+  "type": "script",
+  "entry": "scripts/ble_scan.py",
+  "runtime": "python",
+  "icon": "link",
+  "description": "扫描周边 BLE 设备，列出名称与 RSSI，依赖 bleak。",
+  "detail": "用 bleak 扫描周边蓝牙低功耗设备，打印设备名称、MAC 与服务 UUID 数量，用于确认目标从机是否在广播、信号强度是否够。\n\n依赖：pip install bleak；Windows 需开启蓝牙并允许应用访问。未安装依赖或蓝牙关闭时会给出提示。\n\n深度调试（连接、读写特征值）建议用厂商工具，本工具只做扫描与粗筛。",
+  "tags": ["ble", "蓝牙", "扫描", "rssi", "bleak"],
+  "permissions": ["usb", "process"],
+  "args": ["--timeout", "${timeout}"],
+  "params": [{ "key": "timeout", "label": "扫描时长 (s)", "value": "5" }]
+}

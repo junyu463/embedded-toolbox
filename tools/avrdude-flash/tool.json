@@ -1,0 +1,32 @@
+{
+  "id": "avrdude-flash",
+  "name": "avrdude 烧写",
+  "version": "0.1.0",
+  "category": "flash",
+  "type": "script",
+  "entry": "scripts/flash.py",
+  "runtime": "python",
+  "icon": "chip",
+  "description": "AVR 单片机写 flash / eeprom，读写着熔丝位。",
+  "detail": "封装 avrdude，四个动作：flash（写程序）、eeprom（写 EEPROM）、read-fuse（读三个熔丝位）、write-fuse（写熔丝位）。\n\n编程器与芯片型号按 avrdude 的写法填：Arduino UNO 是 -c arduino -p m328p，USBasp 是 -c usbasp，Mega2560 用 m2560；串口编程器记得波特率与 bootloader 一致。\n\n改熔丝位前务必先执行一次读熔丝位并记录原值，写错（例如误关 SPIEN 或选错时钟源）会让芯片无法再连，只能上高压编程器救。\n\n脚本会先找 Arduino IDE 自带的 avrdude，再退到 PATH；都没有时提示安装位置。",
+  "tags": ["avr", "avrdude", "熔丝", "烧写", "arduino"],
+  "permissions": ["process", "usb"],
+  "args": [
+    "--port", "${port}",
+    "--programmer", "${programmer}",
+    "--part", "${part}",
+    "--baud", "${baud}",
+    "--file", "${firmware}",
+    "--action", "${action}",
+    "--fuse", "${fuse}"
+  ],
+  "params": [
+    { "key": "port", "label": "串口", "value": "COM3", "placeholder": "COM3" },
+    { "key": "programmer", "label": "编程器", "value": "arduino", "placeholder": "arduino / usbasp" },
+    { "key": "part", "label": "芯片", "value": "m328p", "placeholder": "m328p / m2560" },
+    { "key": "baud", "label": "波特率", "value": "115200", "placeholder": "115200" },
+    { "key": "firmware", "label": "固件文件", "value": "", "placeholder": "D:\\build\\app.hex" },
+    { "key": "action", "label": "动作", "value": "flash", "placeholder": "flash / eeprom / read-fuse / write-fuse" },
+    { "key": "fuse", "label": "熔丝位", "value": "lfuse=0x62,hfuse=0xD9,efuse=0xFF", "placeholder": "lfuse=0x62,hfuse=0xD9" }
+  ]
+}
